@@ -1,44 +1,72 @@
-// Use this file to add JavaScript to your project
+(() => {
+  'use strict';
 
-//LIGHT/DARK THEME
-const toggleSwitch = document.querySelector('.switch input[type="checkbox"]');
+  const root = document.documentElement;
+  const themeToggle = document.querySelector('.theme-toggle');
+  const storedTheme = localStorage.getItem('cawfy-theme');
+  const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
-const currentTheme = localStorage.getItem("theme");
+  function setTheme(theme) {
+    const isDark = theme === 'dark';
+    root.dataset.theme = theme;
+    themeToggle?.setAttribute('aria-pressed', String(isDark));
+    themeToggle?.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} theme`);
+    themeToggle?.querySelector('i')?.classList.toggle('bi-sun-fill', isDark);
+    themeToggle?.querySelector('i')?.classList.toggle('bi-moon-stars-fill', !isDark);
+  }
 
-if(currentTheme){
-    document.documentElement.setAttribute("data-theme", currentTheme);
+  setTheme(storedTheme || (systemDark ? 'dark' : 'light'));
+  themeToggle?.addEventListener('click', () => {
+    const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('cawfy-theme', theme);
+    setTheme(theme);
+  });
 
-    if(currentTheme ==="dark"){
-        toggleSwitch.checked = true;
+  document.querySelectorAll('.navbar-collapse .nav-link').forEach((link) => {
+    link.addEventListener('click', () => {
+      const menu = document.querySelector('.navbar-collapse.show');
+      if (menu) bootstrap.Collapse.getOrCreateInstance(menu).hide();
+    });
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    const revealSelectors = [
+      '.hero-copy', '.hero-image-wrap', '.intro .col-lg-5', '.intro .col-lg-6',
+      '.section-heading', '.menu-card', '.visit-image', '.visit-panel .col-lg-5',
+      '.journal-card', '.contact-section .col-lg-5', '.contact-form'
+    ];
+    const revealItems = document.querySelectorAll(revealSelectors.join(','));
+    revealItems.forEach((item, index) => {
+      item.classList.add('reveal');
+      item.style.setProperty('--reveal-delay', `${Math.min(index % 4, 3) * 90}ms`);
+    });
+    const observer = new IntersectionObserver((entries, currentObserver) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          currentObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+    revealItems.forEach((item) => observer.observe(item));
+  }
+
+  const form = document.getElementById('contact-form');
+  const status = document.getElementById('form-status');
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!form.checkValidity()) {
+      form.classList.add('was-validated');
+      status.textContent = 'Please complete the required fields.';
+      status.className = 'form-status form-error mt-3 mb-0';
+      return;
     }
-}
-
-function switchTheme(e){
-    if(e.target.checked){
-        document.documentElement.setAttribute("data-theme", "dark");
-        localStorage.setItem("theme", "dark");
-    }else{
-        document.documentElement.setAttribute("data-theme", "light");
-        localStorage.setItem("theme", "light"); 
-    }
-}
-
-toggleSwitch.addEventListener("change", switchTheme, false);
-
-/* Scroll Up */
-if (document.querySelector('.scroll-to-target')){
-    let toTop = document.querySelector('.scroll-to-target');
-    toTop.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
-    window.onscroll = () => window.scrollY > 500 ? topBtn.style.opacity = 1 : topBtn.style.opacity = 0
-}
-
-// Trigger toast
-const toastTrigger = document.getElementById('liveToastBtn')
-const toastLiveExample = document.getElementById('liveToast')
-if (toastTrigger) {
-  toastTrigger.addEventListener('click', () => {
-    const toast = new bootstrap.Toast(toastLiveExample)
-
-    toast.show()
-  })
-}
+    form.reset();
+    form.classList.remove('was-validated');
+    status.textContent = 'Thanks! Your message is ready to send once this demo is connected to a form service.';
+    status.className = 'form-status form-success mt-3 mb-0';
+  });
+})();
