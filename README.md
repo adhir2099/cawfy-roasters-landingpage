@@ -8,7 +8,7 @@ A warm, editorial coffee roaster & café landing page built on **Bootstrap v6 (`
 
 ## Live Demo
 
-- **[Visit demo on GitHub Pages](https://adhir2099.github.io/cawfy-bootstrap5-landingpage/)**
+- **[Visit demo on GitHub Pages](https://adhir2099.github.io/cawfy-roasters-landingpage/)**
 
 ## Highlights
 
