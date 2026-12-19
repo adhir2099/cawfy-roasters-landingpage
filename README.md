@@ -1,54 +1,54 @@
-![Bootstrap v6](https://img.shields.io/badge/Bootstrap-V6-yellow)
-![Responsive](https://img.shields.io/badge/Responsive-Yes-ff69b4)
+![Bootstrap v6](https://img.shields.io/badge/Bootstrap-v6.0.0--alpha.1-7952B3)
+![Responsive](https://img.shields.io/badge/Responsive-Desktop%20%7C%20Tablet%20%7C%20Mobile-bd5a28)
+![Accessibility](https://img.shields.io/badge/WCAG-AA%20%2F%20AAA-197a4b)
 
-<h1 align="center"> CAWFY bootstrap landing page</h1>
+# Cawfy Roasters — Landing Page
 
-# Cawfy-landing-page
-Bootstrap 5 landing page for practice or start a new project with bootstrap 5 and css.
+A warm, editorial coffee roaster & café landing page built on **Bootstrap v6 (`v6.0.0-alpha.1`)**, native `<dialog>` drawers and modals, modern CSS custom properties, and zero-dependency ES module JavaScript.
 
-## Demo URL
-<p align="left">
-  <a href="https://adhir2099.github.io/cawfy-bootstrap5-landingpage/" target="_blank">
-    <b>Visit demo here</b>
-  </a>
-</p>
+## Live Demo
 
-## Custom css
-<p>It has a <i>custom.css</i> file where you can add custom css to it for improvement and expansion. Feel free to explore additional features and functionalities to enhance your landing further</p>
-<p>We added some custom css.</p>
-<p>Play with different effects.</p>
-<p>Flexbox theme.</p>
+- **[Visit demo on GitHub Pages](https://adhir2099.github.io/cawfy-bootstrap5-landingpage/)**
 
-## Vanilla JS
-<p>It has a <i>script.js</i> file where you can add custom js to your project.</p>
-<p>We added some vanilla js.</p>
+## Highlights
 
-## Animate css library
-<p>We included animate.css for some animations on the template</p>
-<p>If you want to dig in deeper on animate.css, here is the <a href="https://animate.style/"><b>Official Documentation</b></a></p>
-<h1><u>Very important! Infinite animations should be avoided</u><h1>
+- **Bootstrap v6 Native Architecture**: Uses Bootstrap v6 prefix breakpoints (`md:col-*`, `lg:col-*`, `xl:col-*`), container-query responsive navigation (`lg:navbar-expand`), offcanvas `<dialog class="drawer drawer-end">`, and modal `<dialog class="dialog">` components.
+- **Fast First Paint & Crisp Assets**: Inline SVG icon sprite (zero icon-font requests or FOIT), optimized WebP editorial photography matched to intrinsic aspect ratios, instant above-the-fold Hero LCP rendering, and zero-FOUC light/dark theme initialization.
+- **Interactive Flows**: Full seasonal menu modal with pickup-order handoff, interactive journal reader modal for brewing guides and origin notes, and accessible form validation.
+- **Accessible Light & Dark Themes**: Synchronized `data-theme` and `data-bs-theme` attributes, `prefers-color-scheme` support, `prefers-reduced-motion` safeguards, and WCAG AA/AAA contrast ratios.
 
-## EmailJS integration
-<p>It has an <i>EmailJs</i> integration, just add your keys to start sending emails.</p>
+## Project Structure
 
+```text
+├── index.html                      # Semantic markup, SVG sprite, Drawer & Dialogs
+└── assets/
+    ├── css/
+    │   ├── bootstrap.min.css       # Bootstrap v6.0.0-alpha.1 stylesheet
+    │   └── custom.css              # Design tokens, editorial layout & responsive rules
+    ├── img/                        # Optimized WebP photography + SVG/PNG favicons
+    └── js/
+        ├── bootstrap.bundle.min.js # Bootstrap v6.0.0-alpha.1 ES module bundle
+        └── scripts.js              # ES module controller (theme, drawer, dialogs, form)
+```
 
-## Libraries included
-<p align="left">
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=js,bootstrap,css,html" />
-  </a>
-</p>
-* Bootstrap v6
-* Bootstrap icons
-* Animate.css
-*EmailJs
+## Running Locally
+
+Because Bootstrap v6 uses native ES modules (`<script type="module">`), serve the folder over a local HTTP server rather than opening `index.html` via `file://`:
+
+```bash
+python -m http.server 8080
+```
+
+Then open `http://localhost:8080` in your browser.
 
 ## Contributing
 
-1. Fork it!
-2. Create your feature branch: `git checkout -b your-branch`
-3. Commit your changes: `git commit -am 'Add some feature'`
-4. Push to the branch: `git push origin your-branch`
-5. Submit a PR
+1. Fork the repository
+2. Create a feature branch: `git checkout -b feat/your-feature`
+3. Commit your changes: `git commit -m "Add your feature"`
+4. Push to your branch: `git push origin feat/your-feature`
+5. Open a Pull Request
 
-<p align="right" > Created with ☕❤️ by <a href="https://github.com/adhir2099">Adhir2099</a></p>
+---
+
+Created with ☕❤️ by [Adhir2099](https://github.com/adhir2099)
